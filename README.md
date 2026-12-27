@@ -151,6 +151,18 @@ If you created a room, keep its invitation too : with your 30 words, it makes yo
 it discourages curiosity, it protects no secret (there are none in it). For friends, `blite.py` is better : they can read it.
 
 
+## Roadmap — invitation valid for x entries
+
+*Plan only, still to be designed: none of this is coded.* Operator idea, 2026-12-27. Today, an invitation to a
+friends or large room can be reused without limit by anyone who holds it. Planned: root sets a **configurable
+quota** when creating an invitation (1, 5, 10 or x entries), an optional **expiration**, and can **revoke** it at
+any time through a signed order. Every admitted entry is counted in the signed registry — root sees used and
+remaining entries; the counter is never public and reveals neither the member list nor the member count.
+Admissions would be numbered and replay-proof. Honest limit: as long as the invitation contains the room secret,
+a modified BLITE holding it can ignore the quota; the bound becomes real only combined with key rotation when the
+quota is exhausted, expired or revoked. Published on the site roadmap (FR/EN) the same day.
+
+
 ## License
 GNU General Public License v2 — see [LICENSE](LICENSE).
 

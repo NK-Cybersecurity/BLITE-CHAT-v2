@@ -152,6 +152,18 @@ Si tu as créé un salon, garde aussi son invitation : avec tes 30 mots, elle te
 ça décourage la curiosité, ça ne protège aucun secret (il n'y en a pas dedans). Pour des amis, `blite.py` est mieux : ils peuvent le lire.
 
 
+## Roadmap — invitation valide pour x entrées
+
+*Plan seulement, à concevoir : rien de ceci n'est codé.* Idée de l'opérateur, 2026-12-27. Aujourd'hui, une
+invitation de salon amis ou grand peut être réutilisée sans limite par qui la possède. Prévu : root fixe un
+**quota configurable** à la création de l'invitation (1, 5, 10 ou x entrées), une **expiration** facultative, et
+peut la **révoquer** en tout temps par un ordre signé. Chaque entrée admise est comptée dans le registre signé —
+root voit les entrées utilisées et restantes ; le compteur n'est jamais public et ne révèle ni la liste ni le
+nombre de membres. Admissions numérotées et anti-rejeu. Limite honnête : tant que l'invitation contient le secret
+du salon, un BLITE modifié qui la possède peut ignorer le quota ; la borne devient réelle seulement combinée au
+changement de clé quand le quota est épuisé, expiré ou révoqué. Publié sur la roadmap du site (FR/EN) le même jour.
+
+
 ## Licence
 Licence publique générale GNU v2 — voir [LICENSE](LICENSE).
 
