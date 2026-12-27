@@ -1,11 +1,15 @@
 # BLITE CHAT (Blake Light Chat)
 
-*Prototype, for friends. [Version française](LISEZ-MOI-TABARNAK)*
+*Prototype, for friends. [Version française](LISEZ-MOI-TABARNAK.md)*
 
 A private, IRC-style chat for friends, using the Veilid network. Supports one room at a time; no member lists or user accounts.
-The app is in French by default; run `py blite.py lang=en` for English (the choice is remembered). Commands, the 30 words, and the 8 check words are never translated.
+The app starts in French. For English, start it once with `lang=en`: it remembers. Commands are the same in both languages.
+
+[Commands](COMMANDS.md) · [Security](SECURITY.md) · [Changes](CHANGES.md)
 
 > **Prototype, never audited. Do not use it for anything where your security is at stake.**
+
+Found a problem? Write to **blite@nksys.org**, or tell the person who gave you BLITE — in private. See [SECURITY.md](SECURITY.md).
 
 ## Installation for Windows 10 and 11
 
@@ -37,15 +41,17 @@ Keep the Ubuntu window open while you chat: if you close it, Windows might shut 
 Use a standard PowerShell window (NOT as an administrator), in the folder where you saved `blite.py`:
 
 ```powershell
-py -3.12 blite.py
+py -3.12 blite.py lang=en
 ```
 
 Upon the first launch, it will ask for permission to install its required libraries. Say yes; this takes about a minute.
 
 ### WIN2VEILID (optional): running without Ubuntu, via a tunnel
 
-Tested on 25 December 2026 against a server node: the tunnel reached the node's local JSON API (Veilid 0.6.0) and it answered. A full chat between two different computers through a tunnel is still untested. Only applicable if the person inviting you has a node on a server and has provided you with SSH access. Whoever holds the tunnel controls that node: server owners should give each friend a no-shell account with their own SSH key, never root.
-Replace `ACCOUNT` and `SERVER`, then leave this window open while you chat:
+Tested on 25 December 2026 against a server node: the tunnel reached the node's local JSON API (Veilid 0.6.0) and it answered.
+A full chat between two different computers through a tunnel is still untested. Only applicable if the person inviting you has a node
+on a server and has given you SSH access. Whoever holds the tunnel controls that node: server owners should give each friend a
+no-shell account with their own SSH key, never root. Replace `ACCOUNT` and `SERVER`, then leave this window open while you chat:
 
 ```powershell
 ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:5959:127.0.0.1:5959 ACCOUNT@SERVER
@@ -58,7 +64,7 @@ Your messages are encrypted before entering the tunnel, but the server can see w
 
 1. [Python 3.12.5 or higher](https://www.python.org/downloads/) (Linux: `sudo apt install python3-tk python3-venv`).
 2. A Veilid node running on the same computer, see below.
-3. Run `python3 blite.py`. Upon the first launch, it will ask for permission to install its required libraries into its own local folder.
+3. Run `python3 blite.py lang=en`. Upon the first launch, it will ask for permission to install its required libraries into its own local folder.
 
 To share it with a friend: just send them `blite.py`, that's all you need!!!!
 
@@ -75,24 +81,7 @@ BLITE only communicates via `127.0.0.1:5959`. **Never open this port to the Inte
 Press Enter to send; use Shift+Enter to start a new line. "Copier le dernier message" (copy last message) and the right-click option copy
 only the text: no name, no timestamp, and no trailing newline.
 
-| Command | What it does |
-|---|---|
-| `/nom X` | Change your name to X |
-| `/nom` | Pick a random name |
-| `/controle` | Show 8 words to compare out loud with the other person |
-| `/inviter` | Show the invitation |
-| `/quitter` | Leave the room and remove your messages from it |
-| `/aide` | Help |
-
-Operator commands, in rooms with roles (root and quantops). Orders are signed; a quantop can do nothing against root or another quantop, and there are ten quantops at most.
-
-| Command | Who | What it does |
-|---|---|---|
-| `/silence NAME SECONDS` | quantops, root | Mute someone for a time (300 seconds if no number is given) |
-| `/quantop NAME` | root | Appoint a quantop |
-| `/dequantop NAME` | root | Remove a quantop |
-
-Planned, not implemented yet: `/summon` (call an operator, once a day, both sides must accept), `/postuler` (apply to become a quantop), `/kick` and `/ban` (remove or block for a time), `/coup` (vote to replace a quantop), `/sacrifice` (ask for computing power for the cause, everyone answers for their own computer), `/terminate` (block forever) and `/beacon` (open the room for 5 minutes).
+The commands are in [COMMANDS.md](COMMANDS.md).
 
 | Room | Capacity | Per message |
 |---|---|---|
@@ -108,12 +97,15 @@ on Windows and Linux, or the Keychain on Mac. If no chip is present, BLITE will 
 Broken computer or forgotten password: "Récupérer avec mes 30 mots" (recover using my 30 words). Without the words or the computer, the
 account is lost.
 
+If you created a room, also keep its invitation: with your 30 words, it makes you root again on another computer.
+
 Keep your key and your 30 words on paper, offline. No one should ever ask you for them.
 
 ## Limitations, let's be honest
 
 - **The invitation is the key to the chatroom.** Anyone who has it can enter, read everything, and even delete other people's messages.
   In a one-on-one conversation, an invitation can only be used once; use `/controle` to verify that you are talking to the right person.
+- **Root's program must be open for the room key to change** after a kick or a ban. See [SECURITY.md](SECURITY.md).
 - No forward secrecy: anyone who obtains your Blake key and the invitation can read the existing content of the chatroom.
 - Messages remain on the Veilid network for a period of time, in encrypted form. Each user stores their own 20 most recent messages.
   `/quitter` removes your messages from the room, but not from the screens of others.
@@ -128,5 +120,13 @@ Keep your key and your 30 words on paper, offline. No one should ever ask you fo
 
 ## Tested, not tested
 
-- ✅ A real TPM chip on Windows 11; installation; two copies through the same Veilid node; an SSH tunnel to a server node's local API (WIN2VEILID, server side).
-- ❌ Two different computers chatting; Linux; Mac; sending a real email.
+- ✅ A real TPM chip on Windows 11; installation on Windows and Linux; Windows and Linux talking in all three kinds of rooms, through two
+  Veilid nodes on the same computer.
+- ✅ On one Veilid node: kick and key change, `/summon`, `/beacon`, with up to three people. `/ban`, `/terminate`, `/coup` and `/postuler`: simulated network only.
+- ✅ An SSH tunnel (WIN2VEILID) reaching a server node's local API, server side, on 25 December 2026.
+- ❌ Two different computers; Mac; sending a real email; a full chat through a tunnel.
+- ❌ iPhone and Android: BLITE cannot run there.
+
+## License
+
+GNU General Public License v2 — see [LICENSE](LICENSE).
