@@ -9,6 +9,7 @@ All notable changes to this prototype. Dates are when the work landed.
 
 ## 0.4-prototype — 2026-12-27
 
+- 2026-12-27 — Roadmap : minage collectif vers un portefeuille public transparent (opt-in explicite, éteint par défaut ; sacrifice CPU, RAM et/ou VRAM au choix, limites réglables, arrêt d'urgence, seuils de chaleur ; jamais les portefeuilles personnels). Plan seulement, aucun code de minage ; bloqué légal/fiscal comme `/sacrifice` étape 7. Preuve : section `#roadmap-collective-mining` publiée FR/EN sur les 4 pages du site (nksys.org + nksec.lol), HTTP 200 vérifié.
 - 2026-12-27 — README FR/EN : sections Windows et Linux/Kali séparées, commandes séparées. Windows : `py -3.12 blite.py` ; Linux/Kali : `python3 blite.py`, jamais `py` (sur Kali, `py` est un autre outil). Preuve : erreur Kali `NameError: name 'blite' is not defined` rapportée par Niko.
 - 2026-12-27 — Roadmap : invitation valide pour x entrées (quota configurable par root, expiration, révocation signée, compteur non public). Plan seulement, rien de codé ; limite honnête notée (quota réel seulement avec changement de clé). Preuve : section `#roadmap-invitation-quota` publiée FR/EN sur les 4 pages du site (nksys.org + nksec.lol), HTTP 200 vérifié.
 

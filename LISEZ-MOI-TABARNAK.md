@@ -164,6 +164,26 @@ du salon, un BLITE modifié qui la possède peut ignorer le quota ; la borne dev
 changement de clé quand le quota est épuisé, expiré ou révoqué. Publié sur la roadmap du site (FR/EN) le même jour.
 
 
+## Roadmap — minage collectif vers un portefeuille public
+
+*Plan seulement, à concevoir : rien de ceci n'est codé, aucun code de minage n'existe dans BLITE.* Idée de
+l'opérateur, 2026-12-27. Les volontaires pourraient mettre en commun une partie de la capacité de leur
+machine, le résultat versé dans un **portefeuille public transparent** — un pot commun pour la cause, pas un
+revenu personnel. **Opt-in explicite, éteint par défaut**, par appareil ; aucun minage caché, jamais (ce
+serait du cryptojacking). Chaque volontaire choisit ce qu'il **sacrifie — CPU, RAM et/ou VRAM** — avec des
+**limites réglables** (pourcentage ou nombre de cœurs, plafond de RAM, plafond de VRAM, horaires permis,
+secteur seulement ou batterie aussi), un **arrêt d'urgence toujours visible** (fermer BLITE arrête tout), et
+des **seuils de chaleur** avec ralentissement automatique puis arrêt, plus un avertissement honnête sur le
+coût d'électricité et l'usure avant l'activation. Les contributions s'additionnent dans le portefeuille
+public, dont l'adresse et les entrées/sorties sont vérifiables par tout le monde, avec registre signé des
+contributions et des dépenses. **Jamais les portefeuilles personnels** : BLITE ne touche jamais aux
+portefeuilles, clés ou fonds personnels des membres ; seul le pot public reçoit, selon des règles de
+gouvernance affichées d'avance. Bloqué, honnêtement : comme `/sacrifice` (étape 7), ceci attend les
+vérifications légales et fiscales — organisme responsable du portefeuille public, fiscalité, valeurs
+mobilières, électricité, conditions d'utilisation — avant tout code. Rentabilité non promise. Publié sur la
+roadmap du site (FR/EN) le même jour.
+
+
 ## Licence
 Licence publique générale GNU v2 — voir [LICENSE](LICENSE).
 

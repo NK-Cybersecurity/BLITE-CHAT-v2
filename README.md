@@ -163,6 +163,23 @@ a modified BLITE holding it can ignore the quota; the bound becomes real only co
 quota is exhausted, expired or revoked. Published on the site roadmap (FR/EN) the same day.
 
 
+## Roadmap — collective mining into a public wallet
+
+*Plan only, still to be designed: none of this is coded, and there is no mining code in BLITE.* Operator idea,
+2026-12-27. Volunteers could pool part of their machine's capacity, with the result paid into a **transparent
+public wallet** — a common pot for the cause, not personal income. **Explicit opt-in, off by default**, per
+device; no hidden mining, ever (that would be cryptojacking). Each volunteer chooses what to **sacrifice —
+CPU, RAM and/or VRAM** — with **adjustable limits** (percentage or core count, RAM cap, VRAM cap, allowed
+hours, plugged-in only or battery too), an **always-visible emergency stop** (closing BLITE stops everything),
+and **heat thresholds** with automatic throttling then shutdown, plus an honest electricity-cost and wear
+warning before activation. Contributions add up into the public wallet, whose address and inflows/outflows
+anyone can verify, with a signed ledger of contributions and spending. **Never personal wallets**: BLITE never
+touches members' personal wallets, keys or funds; only the public pot receives, under governance rules shown
+in advance. Blocked, honestly: like `/sacrifice` (step 7), this waits for legal and tax checks — organization
+responsible for the public wallet, taxation, securities rules, electricity, terms of use — before any code.
+Profitability not promised. Published on the site roadmap (FR/EN) the same day.
+
+
 ## License
 GNU General Public License v2 — see [LICENSE](LICENSE).
 
