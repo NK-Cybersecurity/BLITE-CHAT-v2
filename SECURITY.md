@@ -2,7 +2,7 @@
 
 *[Version française plus bas](#sécurité)*
 
-[README](FUCKING-READ-ME-YOU-JERK.md) · [Commands](COMMANDS.md) · [Changes](CHANGES.md)
+[README](README.md) · [Commands](COMMANDS.md) · [Changes](CHANGES.md)
 
 > **Prototype, never audited. Do not use it for anything where your security is at stake.**
 

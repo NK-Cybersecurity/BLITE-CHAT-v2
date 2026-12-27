@@ -2,7 +2,7 @@
 
 *[Version française plus bas](#commandes)*. Commands are the same in every language.
 
-[README](FUCKING-READ-ME-YOU-JERK.md) · [Security](SECURITY.md) · [Changes](CHANGES.md)
+[README](README.md) · [Security](SECURITY.md) · [Changes](CHANGES.md)
 
 ## Everyone
 

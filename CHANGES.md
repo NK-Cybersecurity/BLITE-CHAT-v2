@@ -5,7 +5,7 @@ All notable changes to this prototype. Dates are when the work landed.
 
 > **Prototype, never audited.** Versions are milestones, not releases. Nothing here is final or certified.
 
-[README](FUCKING-READ-ME-YOU-JERK.md) · [Commands](COMMANDS.md) · [Security](SECURITY.md)
+[README](README.md) · [Commands](COMMANDS.md) · [Security](SECURITY.md)
 
 ## 0.4-prototype — 2026-12-27
 

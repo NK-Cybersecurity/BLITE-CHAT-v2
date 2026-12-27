@@ -1,7 +1,7 @@
 #) BLITE CHAT (Blake Light Chat)
 #) // BLITE CHAT (Blake Light Chat) - prototype, entre amis))
 #) // voici ce qu'il te faut pour faire marcher BLITE CHAT sous Windows 10 ou 11 !!))
-#) // in English : [FUCKING-READ-ME-YOU-JERK.md](FUCKING-READ-ME-YOU-JERK.md) ))
+#) // in English : [README.md](README.md) ))
 
 #) Chat personnel entre amis, style IRC, par le réseau Veilid. Un seul salon à la fois, pas de liste ni de compte des membres.
 
