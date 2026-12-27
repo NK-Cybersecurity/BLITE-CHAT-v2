@@ -1,72 +1,75 @@
 #) BLITE CHAT (Blake Light Chat)
 #) // BLITE CHAT (Blake Light Chat) - prototype, for friends))
-#) // Here’s what you need to get BLITE CHAT running on Windows 10 or 11!!))
+#) // here's what you need to get BLITE CHAT running on Windows 10 or 11 !!))
+#) // en français : [LISEZ-MOI-TABARNAK.md](LISEZ-MOI-TABARNAK.md) ))
 
-#) A private, IRC-style chat for friends, using the Veilid network. Supports one room at a time; no member lists or user accounts.
+#) A private, IRC-style chat for friends, over the Veilid network. One room at a time, no member list and no accounts.
 
 
 
-# **Prototype—never audited. Do not use it for anything where your security is at stake.**#
+# **Prototype, never audited. Don't put anything on it that your safety depends on.**#
 
-))## Installation for WINDOWS 10, 11))
+))## Install for WINDOWS 10, 11))
 
-// 1) DEPENDENCIES
-// In an elevated PowerShell window (administrator mode, lulz), copy and paste the two lines below:
+// 1) THE DEPENDENCIES
+// in a PowerShell window, elevated (administrator mode lulz), copy and paste the 2 lines below :
 
 
 winget install -e --id Python.Python.3.12 --source winget --accept-package-agreements --accept-source-agreements; wsl --install -d Ubuntu
 
-)/)/ The dependencies should begin installing... please wait a moment. There shouldn't be any red text!
+)/)/ the dependencies should start installing... wait a bit. there shouldn't be any red text !
+
+
+
+
+)/)/) THEN YOU MUST RESTART THE COMPUTER!!!
 
 
 
 
 
-)/)/) NEXT, YOU MUST RESTART YOUR COMPUTER!!!
+
+## Install for Linux
+1. Python 3.12.5 or higher : https://www.python.org/downloads/ (Linux : `sudo apt install python3-tk python3-venv`)
+2. A Veilid node on the same computer, see below.
+3. `py blite.py` (Windows) or `python3 blite.py`. On first launch, it asks permission to install its libraries
+   in its own folder (about 20 s).
 
 
 
+To give it to a friend : send `blite.py`, that's all!!!!
 
-
-
-## Installation for Linux
-1. Python 3.12.5 or higher: https://www.python.org/downloads/ (Linux: `sudo apt install python3-tk python3-venv`)
-2. A Veilid node running on the same computer—see below.
-3. Run `py blite.py` (Windows) or `python3 blite.py`. Upon the first launch, it will ask for permission to install its required libraries
-into its own local folder (takes about 20 seconds).
-
-
-
-To share it with a friend: just send them `blite.py`—that’s all you need!!!! // 2) THE VEILID NODE
-// Open "Ubuntu" from the Start menu, choose a Linux username and password, then copy this line
-// (this is the official Veilid installer; just press Enter when prompted):
+// 2) THE VEILID NODE
+// open « Ubuntu » from the Start menu, pick a Linux name and password, then copy this line
+// (it's Veilid's official installer ; answer Enter to the questions)) :
 
 curl -fsSL https://install.veilid.com/install.sh | sh
 
-/)/)/) Keep the Ubuntu window open while you chat: if you close it, Windows might shut down the node.
+/)/)/) keep the Ubuntu window open while you chat : if you close it, Windows can stop the node.
 
 
-)## The Node
-- Linux: official guide, https://gitlab.com/veilid/veilid/-/blob/main/INSTALL.md
-- Mac: `brew install veilid` (not maintained by the Veilid team)
-- Windows: no package provided in the official guide; it runs within WSL using the Linux method—see above...!!!
+)## The node
+- Linux : official guide, https://gitlab.com/veilid/veilid/-/blob/main/INSTALL.md
+- Mac : `brew install veilid` (not maintained by the Veilid team)
+- Windows : no package in the official guide ; it runs in WSL with the Linux method. see above...!!!
 
-BLITE only communicates via `127.0.0.1:5959`. Never expose this port to the internet: doing so grants control over the node.
+BLITE only talks to `127.0.0.1:5959`. Never open this port on the Internet : it gives control of the node.
 
 
 // 3) BLITE
-// Use a standard PowerShell window (NOT as an administrator), navigated to the folder where you saved `blite.py`:
+// a normal PowerShell this time, NOT administrator, in the folder where you put blite.py :
 
 
 
-py -3.12 blite.py
+py -3.12 blite.py lang=en
 
 
 
 
-//)) Upon the first launch, it will ask for permission to install its required libraries. Say yes; this takes about a minute.
-// $)      WIN2VEILID (optional): running without Ubuntu, via a tunnel
-)//)         Only applicable if the person inviting you has a node on a server and has provided you with SSH access. /)$)/              Replace ACCOUNT and SERVER, then leave this window open while you chat:
+//)) on first launch, it asks permission to install its libraries. say yes, it takes a minute.
+// $)      WIN2VEILID (optional) : without Ubuntu, through a tunnel
+)//)         only if the person who invites you has a node on a server and gave you SSH access.
+/)$)/              replace ACCOUNT and SERVER, then leave this window open while you chat :
 
 
 
@@ -76,40 +79,69 @@ ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:5959:127.0.0.1:5959 ACCOUNT@SERV
 
 
 
-//) If it says that port 5959 is already in use, you already have a node running here: no need for the tunnel.
-/)/ Your messages are encrypted before entering the tunnel, but the server can see when you connect and from where.
+//) if it says port 5959 is already taken, you already have a node here : no need for the tunnel.
+/)/ your messages are encrypted before they enter the tunnel, but the server sees when you connect and from where.
+/)/ tried on 25 December 2026 against a node on a server : the Veilid 0.6.0 API answered through the tunnel. a real chat between two
+/)/ computers through a tunnel : not tried yet. whoever holds the tunnel controls the node : the server owner gives each
+/)/ friend a no-shell account with its own SSH key, never root.
 
 
-//) REMEMBER
-/)/ - Never open port 5959 to the Internet or on your router: it grants control over the node.
-// - Your key and your 30 words: keep them on paper, offline. No one should ever ask you for them.
-// )- This is an unaudited prototype. See README.md for its limitations.
+//) TO REMEMBER
+/)/ - never open port 5959 on the Internet, nor on your router : it gives control of the node.
+// - your key and your 30 words : on paper, offline. nobody has to ask you for them.
+// )- prototype, never audited. the limits are further down.
+// )- a problem ? write to blite@nksys.org, or tell the person who gave you BLITE in private. see [SECURITY.md](SECURITY.md).
 
 
 
 
-## In the chat room
-Press Enter to send; use Shift+Enter to start a new line. "Copy last message" and the right-click option copy only the text—no name, no timestamp,
-and no trailing newline. Commands: `/name X`, `/name` (random), `/control`, `/invite`, `/quit`, `/help`.
+## In the room
+Enter sends, Shift+Enter changes line. « Copy last message » and right-click copy the text alone, no name no time,
+no trailing newline. In English : `py -3.12 blite.py lang=en`, once is enough ; `lang=fr` to go back. The commands : [COMMANDS.md](COMMANDS.md). Security : [SECURITY.md](SECURITY.md). Changes : [CHANGES.md](CHANGES.md).
 
 
-| Room | Capacity | Per message |
+| Room | Seats | Per message |
 |---|---|---|
-| One-on-one | 2 | ~23,000 characters |
-| Friends | 32 | ~31,000 characters |
-| Large | 1000 | ~650 characters |
+| One-on-one | 2 | about 23,000 characters |
+| Friends | 32 | about 31,000 characters |
+| Large | 1000 | about 650 characters |
 
 ## Key and words
-The Blake key and the 30 words are derived from the same secret. The key is encrypted using your password and then secured: via a TPM chip on Windows and
-Linux, or the Keychain on Mac. If no chip is present, BLITE will notify you and proceed using only your password. Broken computer or forgotten password:
-"Recover using my 30 words." Without the words or the computer, the account is lost.
+The Blake key and the 30 words come from the same secret. The key is encrypted by your password, then sealed : TPM chip on Windows and
+Linux, Keychain on Mac. Without a chip, BLITE says so and carries on with the password alone. Broken computer or forgotten password :
+« Recover with my 30 words ». Without the words or the computer, the account is lost.
+If you created a room, keep its invitation too : with your 30 words, it makes you root again on another computer.
 
 
-## Limitations—let’s be honest
-- **The invitation is the key to the chatroom.** Anyone who has it can enter, read everything, and even delete other people's messages. In a one-on-one conversation, an invitation can only be used once; use `/controle` to verify that you are talking to the right person.
-- No forward secrecy: anyone who obtains your Blake key and the invitation can read the existing content of the chatroom.
-- Messages remain on the Veilid network for a period of time, in encrypted form. Each user stores their own 20 most recent messages. Using `/quitter` removes your messages from your own view, but not from the screens of others.
-- BLAKE3 is used for keys, codes, and verification. It is not an encryption algorithm: messages are encrypted using ChaCha20-Poly1305, and signatures are handled via Ed25519.
-- The key is not stored "inside" the chip; rather, the chip holds the secret used to unlock it. Malicious software running in your session can see everything.
-- Email addresses are verified only if you provide an email account to send from. This verification is performed locally by your computer and does not serve as proof to others.
-- The format has a capacity limit of 1,000 users. It has only been tested in real-world conditions for one-on-one conversations. Sending a message takes between 1 and 6 seconds—sometimes up to 20 seconds.
+## Limits, honestly
+- **The invitation is the key to the room.** Whoever has it can enter, read everything, and even erase other people's messages. One-on-one,
+  it only works once ; check with `/controle` that it's the right person.
+- **The room key changes after a kick or a ban only when root's program is open.** See [SECURITY.md](SECURITY.md).
+- No forward secrecy : whoever gets your Blake key and the invitation can read what's left in the room.
+- Messages stay a while on the Veilid network, encrypted. Each person keeps their own last 20. `/quitter` removes yours,
+  not from other people's screens.
+- BLAKE3 is for keys, codes and checks. It is not encryption : messages go through ChaCha20-Poly1305, signatures through Ed25519.
+- The key is not « inside » the chip : the chip keeps the secret that opens it. Malicious software in your session sees everything.
+- Email is verified only if you give a sending mailbox. That check is done by your computer : it proves nothing to others.
+- 1000 people : that's the format's limit. Really tried with two only. A message takes 1 to 6 s, sometimes 20 s in a large room.
+
+
+## Tried, not tried
+- ✅ A real TPM chip on Windows 11 ; install on Windows and Linux ; Windows and Linux talking in all three kinds of room, through two
+  Veilid nodes on the same computer.
+- ✅ On one Veilid node : kick and key change, `/summon`, `/beacon`, three people at most. `/ban`, `/terminate`, `/coup` and `/postuler` : simulated network only.
+- ✅ An SSH tunnel (WIN2VEILID) reaching a server node's local API, server side, on 25 December 2026.
+- ❌ Two different computers ; Mac ; sending a real email ; a real chat through a tunnel.
+- ❌ iPhone and Android : BLITE can't run there.
+
+
+`test_blite.py` : the tests, with BLITE's own Python environment. `--reseau` adds the conversation over the real node.
+`--bytecode` builds `dist/blite-312.pyc`, without source. It only works with the same Python version, and it decompiles :
+it discourages curiosity, it protects no secret (there are none in it). For friends, `blite.py` is better : they can read it.
+
+
+## License
+GNU General Public License v2 — see [LICENSE](LICENSE).
+
+
+)$)!) N I K 0 ! )N)K)S)E)C).)L)O)L)! :)
