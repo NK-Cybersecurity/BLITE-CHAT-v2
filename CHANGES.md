@@ -9,6 +9,8 @@ All notable changes to this prototype. Dates are when the work landed.
 
 ## 0.4-prototype — 2026-12-27
 
+- 2026-12-27 — README FR/EN : sections Windows et Linux/Kali séparées, commandes séparées. Windows : `py -3.12 blite.py` ; Linux/Kali : `python3 blite.py`, jamais `py` (sur Kali, `py` est un autre outil). Preuve : erreur Kali `NameError: name 'blite' is not defined` rapportée par Niko.
+
 Rooms with roles: a room creator (**root**) and up to ten **quantops**.
 
 ### Added

@@ -11,6 +11,8 @@
 
 ))## Install for WINDOWS 10, 11))
 
+// WINDOWS ONLY in this section. On Linux/Kali, skip to the Linux/Kali section below.
+
 // 1) THE DEPENDENCIES
 // in a PowerShell window, elevated (administrator mode lulz), copy and paste the 2 lines below :
 
@@ -25,21 +27,7 @@ winget install -e --id Python.Python.3.12 --source winget --accept-package-agree
 )/)/) THEN YOU MUST RESTART THE COMPUTER!!!
 
 
-
-
-
-
-## Install for Linux
-1. Python 3.12.5 or higher : https://www.python.org/downloads/ (Linux : `sudo apt install python3-tk python3-venv`)
-2. A Veilid node on the same computer, see below.
-3. `py blite.py` (Windows) or `python3 blite.py`. On first launch, it asks permission to install its libraries
-   in its own folder (about 20 s).
-
-
-
-To give it to a friend : send `blite.py`, that's all!!!!
-
-// 2) THE VEILID NODE
+// 2) THE VEILID NODE (Windows, through WSL Ubuntu)
 // open « Ubuntu » from the Start menu, pick a Linux name and password, then copy this line
 // (it's Veilid's official installer ; answer Enter to the questions)) :
 
@@ -48,15 +36,7 @@ curl -fsSL https://install.veilid.com/install.sh | sh
 /)/)/) keep the Ubuntu window open while you chat : if you close it, Windows can stop the node.
 
 
-)## The node
-- Linux : official guide, https://gitlab.com/veilid/veilid/-/blob/main/INSTALL.md
-- Mac : `brew install veilid` (not maintained by the Veilid team)
-- Windows : no package in the official guide ; it runs in WSL with the Linux method. see above...!!!
-
-BLITE only talks to `127.0.0.1:5959`. Never open this port on the Internet : it gives control of the node.
-
-
-// 3) BLITE
+// 3) BLITE on WINDOWS
 // a normal PowerShell this time, NOT administrator, in the folder where you put blite.py :
 
 
@@ -67,7 +47,38 @@ py -3.12 blite.py lang=en
 
 
 //)) on first launch, it asks permission to install its libraries. say yes, it takes a minute.
-// $)      WIN2VEILID (optional) : without Ubuntu, through a tunnel
+//)) WINDOWS command is `py -3.12 blite.py`. Do NOT use this command on Linux/Kali.
+
+
+## Install for Linux / Kali
+
+LINUX/KALI ONLY in this section. On Windows, use the Windows section above.
+
+1. Python 3.12.5 or higher, with Tk and venv :
+
+   sudo apt install python3 python3-tk python3-venv
+
+2. A Veilid node on the same computer. Official guide : https://gitlab.com/veilid/veilid/-/blob/main/INSTALL.md
+   Or Veilid's official installer :
+
+   curl -fsSL https://install.veilid.com/install.sh | sh
+
+3. BLITE on LINUX/KALI, in the folder where you put blite.py :
+
+   python3 blite.py
+
+   For English : `python3 blite.py lang=en`
+
+**Never use `py` on Linux/Kali.** On Kali, `py` is a different tool, not Python — `py blite.py` fails with `NameError: name 'blite' is not defined`. The Linux/Kali command is always `python3 blite.py`. The `py -3.12` command is Windows only.
+
+On first launch, it asks permission to install its libraries in its own folder (about 20 s).
+
+To give it to a friend : send `blite.py`, that's all!!!!
+
+BLITE only talks to `127.0.0.1:5959`. Never open this port on the Internet : it gives control of the node.
+
+
+// $)      WIN2VEILID (optional, Windows) : without Ubuntu, through a tunnel
 )//)         only if the person who invites you has a node on a server and gave you SSH access.
 /)$)/              replace ACCOUNT and SERVER, then leave this window open while you chat :
 
@@ -97,7 +108,7 @@ ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:5959:127.0.0.1:5959 ACCOUNT@SERV
 
 ## In the room
 Enter sends, Shift+Enter changes line. « Copy last message » and right-click copy the text alone, no name no time,
-no trailing newline. In English : `py -3.12 blite.py lang=en`, once is enough ; `lang=fr` to go back. The commands : [COMMANDS.md](COMMANDS.md). Security : [SECURITY.md](SECURITY.md). Changes : [CHANGES.md](CHANGES.md).
+no trailing newline. Language, once is enough — Windows : `py -3.12 blite.py lang=en` ; Linux/Kali : `python3 blite.py lang=en` ; `lang=fr` to go back. The commands : [COMMANDS.md](COMMANDS.md). Security : [SECURITY.md](SECURITY.md). Changes : [CHANGES.md](CHANGES.md).
 
 
 | Room | Seats | Per message |

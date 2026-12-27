@@ -11,6 +11,8 @@
 
 ))## Installer pour WINDOWS 10, 11))
 
+// WINDOWS SEULEMENT dans cette section. Sous Linux/Kali, va à la section Linux/Kali plus bas.
+
 // 1) LES DÉPENDANCES
 // dans une fenêtre PowerShell, en élévation (mode administrateur lulz), copiez et collez les 2 lignes ci-dessous :
 
@@ -26,21 +28,7 @@ winget install -e --id Python.Python.3.12 --source winget --accept-package-agree
 )/)/) ENSUITE TU DOIS REDÉMARRER L'ORDINATEUR!!!
 
 
-
-
-
-
-## Installer pour Linux
-1. Python 3.12.5 ou plus : https://www.python.org/downloads/ (Linux : `sudo apt install python3-tk python3-venv`)
-2. Un nœud Veilid sur le même ordinateur, voir plus bas.
-3. `py blite.py` (Windows) ou `python3 blite.py`. Au premier lancement, il demande la permission d'installer ses bibliothèques
-   dans son dossier à lui (environ 20 s).
-
-
-
-Pour le donner à un ami : envoie `blite.py`, c'est tout!!!!
-
-// 2) LE NOEUD VEILID
+// 2) LE NOEUD VEILID (Windows, par WSL Ubuntu)
 // ouvre « Ubuntu » dans le menu Démarrer, choisis un nom et un mot de passe Linux, puis copie cette ligne
 // (c'est l'installateur officiel de Veilid ; réponds Entrée aux questions)) :
 
@@ -49,15 +37,7 @@ curl -fsSL https://install.veilid.com/install.sh | sh
 /)/)/) garde la fenêtre Ubuntu ouverte pendant que tu chattes : si tu la fermes, Windows peut arrêter le noeud.
 
 
-)## Le nœud 
-- Linux : guide officiel, https://gitlab.com/veilid/veilid/-/blob/main/INSTALL.md
-- Mac : `brew install veilid` (pas maintenu par l'équipe Veilid)
-- Windows : pas de paquet dans le guide officiel ; il tourne dans WSL avec la méthode Linux. voir plus haut...!!!
-
-BLITE parle seulement à `127.0.0.1:5959`. N'ouvre jamais ce port sur Internet : il donne le contrôle du nœud.
-
-
-// 3) BLITE
+// 3) BLITE sous WINDOWS
 // PowerShell normal cette fois, PAS administrateur, dans le dossier où tu as mis blite.py :
 
 
@@ -68,7 +48,38 @@ py -3.12 blite.py
 
 
 //)) au premier lancement, il demande la permission d'installer ses bibliothèques. dis oui, ça prend une minute.
-// $)      WIN2VEILID (facultatif) : sans Ubuntu, par un tunnel
+//)) La commande WINDOWS est `py -3.12 blite.py`. N'utilise PAS cette commande sous Linux/Kali.
+
+
+## Installer pour Linux / Kali
+
+LINUX/KALI SEULEMENT dans cette section. Sous Windows, utilise la section Windows ci-dessus.
+
+1. Python 3.12.5 ou plus, avec Tk et venv :
+
+   sudo apt install python3 python3-tk python3-venv
+
+2. Un nœud Veilid sur le même ordinateur. Guide officiel : https://gitlab.com/veilid/veilid/-/blob/main/INSTALL.md
+   Ou l'installateur officiel de Veilid :
+
+   curl -fsSL https://install.veilid.com/install.sh | sh
+
+3. BLITE sous LINUX/KALI, dans le dossier où tu as mis blite.py :
+
+   python3 blite.py
+
+   En anglais : `python3 blite.py lang=en`
+
+**Jamais `py` sous Linux/Kali.** Sur Kali, `py` est un autre outil, pas Python — `py blite.py` plante avec `NameError: name 'blite' is not defined`. La commande Linux/Kali est toujours `python3 blite.py`. La commande `py -3.12` est Windows seulement.
+
+Au premier lancement, il demande la permission d'installer ses bibliothèques dans son dossier à lui (environ 20 s).
+
+Pour le donner à un ami : envoie `blite.py`, c'est tout!!!!
+
+BLITE parle seulement à `127.0.0.1:5959`. N'ouvre jamais ce port sur Internet : il donne le contrôle du nœud.
+
+
+// $)      WIN2VEILID (facultatif, Windows) : sans Ubuntu, par un tunnel
 )//)         seulement si la personne qui t'invite a un noeud sur un serveur et t'a donné un accès SSH.
 /)$)/              remplace COMPTE et SERVEUR, puis laisse cette fenêtre ouverte pendant que tu chattes :
 
@@ -81,10 +92,10 @@ ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:5959:127.0.0.1:5959 COMPTE@SERVE
 
 
 //) si ça dit que le port 5959 est déjà pris, tu as déjà un noeud ici : pas besoin du tunnel.
-/)/ tes messages sont chiffrés avant d'entrer dans le tunnel, mais le serveur voit quand tu te connectes et d'où.
-/)/ essayé le 25 décembre 2026 vers un noeud sur serveur : l'API Veilid 0.6.0 a répondu par le tunnel. un vrai chat entre deux
-/)/ ordinateurs par un tunnel : pas encore essayé. qui tient le tunnel contrôle le noeud : le propriétaire du serveur donne à
-/)/ chaque ami un compte sans shell avec sa propre clé SSH, jamais root.
+// tes messages sont chiffrés avant d'entrer dans le tunnel, mais le serveur voit quand tu te connectes et d'où.
+// essayé le 25 décembre 2026 vers un noeud sur serveur : l'API Veilid 0.6.0 a répondu par le tunnel. un vrai chat entre deux
+// ordinateurs par un tunnel : pas encore essayé. qui tient le tunnel contrôle le noeud : le propriétaire du serveur donne à
+// chaque ami un compte sans shell avec sa propre clé SSH, jamais root.
 
 
 //) À RETENIR
@@ -98,7 +109,7 @@ ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:5959:127.0.0.1:5959 COMPTE@SERVE
 
 ## Dans le salon
 Entrée envoie, Maj+Entrée change de ligne. « Copier le dernier message » et le clic droit copient le texte seul, sans nom ni heure,
-sans retour final. En anglais : `py -3.12 blite.py lang=en`, une fois suffit ; `lang=fr` pour revenir. Les commandes : [COMMANDS.md](COMMANDS.md). La sécurité : [SECURITY.md](SECURITY.md). Les changements : [CHANGES.md](CHANGES.md).
+sans retour final. Langue, une fois suffit — Windows : `py -3.12 blite.py lang=en` ; Linux/Kali : `python3 blite.py lang=en` ; `lang=fr` pour revenir. Les commandes : [COMMANDS.md](COMMANDS.md). La sécurité : [SECURITY.md](SECURITY.md). Les changements : [CHANGES.md](CHANGES.md).
 
 
 | Salon | Places | Par message |
